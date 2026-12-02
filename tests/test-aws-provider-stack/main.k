@@ -109,32 +109,26 @@ _items = [
         }
     }
     metav1alpha1.CompositionTest {
-        metadata.name = "externally-managed-identity"
+        metadata.name = "import-existing-identity"
         spec = {
             compositionPath = "apis/awsproviderstacks/composition.yaml"
             xrdPath = "apis/awsproviderstacks/definition.yaml"
-            xrPath = "examples/awsproviderstacks/external-identity.yaml"
+            xrPath = "examples/awsproviderstacks/import-identity.yaml"
             timeoutSeconds = 60
             validate = False
-            observedResources = [{
-                apiVersion = "kubernetes.m.crossplane.io/v1alpha1"
-                kind = "Object"
-                metadata.name = "provider-family-aws"
-                metadata.namespace = "default"
-                metadata.annotations = {"crossplane.io/composition-resource-name" = "provider-family-aws"}
-                status.conditions = [{type = "Ready", status = "True"}]
-            }]
             assertResources = [
                 {
-                    apiVersion = "kubernetes.m.crossplane.io/v1alpha1"
-                    kind = "Object"
-                    metadata.name = "provider-family-aws"
-                }
-                {
-                    apiVersion = "crossplane.hops.ops.com.ai/v1alpha1"
-                    kind = "AWSProviderStack"
-                    metadata.name = "existing"
-                    status.ready = True
+                    apiVersion = "aws.hops.ops.com.ai/v1alpha1"
+                    kind = "PodIdentity"
+                    metadata.name = "existing-controller"
+                    spec = {
+                        managementPolicies = ["Observe"]
+                        roleNameOverride = "example-controller"
+                        role.externalName = "example-controller"
+                        association.externalName = "a-0123456789abcdef0"
+                        inlinePolicy = []
+                        managedPolicyArns = []
+                    }
                 }
             ]
         }

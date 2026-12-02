@@ -7,10 +7,21 @@ spec:
   clusterName: example
   aws:
     region: us-east-2
-    managePodIdentity: false
+    podIdentity:
+      name: existing-controller
+      role:
+        externalName: example-controller
+      association:
+        externalName: a-0123456789abcdef0
+      managementPolicies:
+      - Observe
+      inlinePolicy: []
+      managedPolicyArns: []
   manageProviderConfig: false
   providers:
     ec2: {}
   kubernetesProviderConfigRef:
     name: example
     kind: ProviderConfig
+  managementPolicies:
+  - Observe

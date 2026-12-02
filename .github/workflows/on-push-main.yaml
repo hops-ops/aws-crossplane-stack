@@ -31,7 +31,7 @@ jobs:
           { "example": "examples/crossplanestacks/standard.yaml", "api_path": "apis/crossplanestacks" },
           { "example": "examples/crossplanestacks/full.yaml", "api_path": "apis/crossplanestacks" },
           { "example": "examples/awsproviderstacks/minimal.yaml", "api_path": "apis/awsproviderstacks" },
-          { "example": "examples/awsproviderstacks/external-identity.yaml", "api_path": "apis/awsproviderstacks" },
+          { "example": "examples/awsproviderstacks/import-identity.yaml", "api_path": "apis/awsproviderstacks" },
           { "example": "examples/awsproviderstacks/full.yaml", "api_path": "apis/awsproviderstacks" },
           { "example": "examples/functionsstacks/minimal.yaml", "api_path": "apis/functionsstacks" },
           { "example": "examples/functionsstacks/full.yaml", "api_path": "apis/functionsstacks" },

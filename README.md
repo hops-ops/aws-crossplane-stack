@@ -89,16 +89,8 @@ make test            # Run KCL unit tests
 make render:minimal  # Render single example
 ```
 
-## Externally managed pod identity
+## Import an existing pod identity
 
-To use an existing EKS association, keep the role and association under their current owner and configure the stack when creating the claim.
+Use `spec.aws.podIdentity` to set the existing PodIdentity composite name, IAM role name and EKS association ID. Start with identity management policies set to Observe. Supply the complete inline policies and managed policy ARNs that the role should have when you enable Update. An explicit empty list replaces that policy set. Omitting either list retains the stack's defaults. Set `spec.manageProviderConfig: false` when the existing ProviderConfigs have a separate owner.
 
-```yaml
-spec:
-  aws:
-    managePodIdentity: false
-```
-
-The default is true. Before changing an existing claim to false, transfer ownership of any composed identity you intend to retain. Crossplane removes resources omitted from the desired composition, and their management policies govern external deletion.
-
-Set `spec.manageProviderConfig: false` to keep existing AWS ProviderConfigs and their assume-role chains under their current owner. The stack continues to manage provider packages and runtime configuration.
+Match the cluster, namespace and service account to the existing association. Transfer the existing writer before enabling updates and verify the same role and association IDs after reconciliation. The stack keeps managing its PodIdentity and its deletion dependency. [Import example](examples/awsproviderstacks/import-identity.yaml)
