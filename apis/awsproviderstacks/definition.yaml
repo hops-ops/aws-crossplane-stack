@@ -99,6 +99,10 @@ spec:
                     items:
                       type: object
                       x-kubernetes-preserve-unknown-fields: true
+              manageProviderConfig:
+                description: Create the namespaced AWS ProviderConfig. Set false to retain separately managed credentials and assume-role chains.
+                type: boolean
+                default: true
               providerConfigName:
                 description: Target AWS ProviderConfig name. Defaults to clusterName.
                 type: string
@@ -117,6 +121,10 @@ spec:
                 required:
                 - region
                 properties:
+                  managePodIdentity:
+                    description: Manage the IAM role and EKS association for the service account. Set false when identity is managed separately.
+                    type: boolean
+                    default: true
                   accountId:
                     type: string
                   clusterName:

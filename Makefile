@@ -30,6 +30,7 @@ EXAMPLES := \
     examples/crossplanestacks/standard.yaml:: \
     examples/crossplanestacks/full.yaml:: \
     examples/awsproviderstacks/minimal.yaml:: \
+    examples/awsproviderstacks/external-identity.yaml:: \
     examples/awsproviderstacks/full.yaml:: \
     examples/functionsstacks/minimal.yaml:: \
     examples/functionsstacks/full.yaml:: \

@@ -107,6 +107,7 @@
         "tolerations" $tolerations
       )
       "provider" (dict
+        "manageConfig" (dig "manageProviderConfig" true $spec)
         "id" "aws"
         "objectName" "provider-family-aws"
         "manifestName" "crossplane-contrib-provider-family-aws"
@@ -121,6 +122,7 @@
 
     {{- $state = set $state "awsProviderConfigRef" $awsProviderConfigRef }}
     {{- $state = set $state "aws" (dict
+      "managePodIdentity" (dig "managePodIdentity" true $aws)
       "accountId" $awsAccountId
       "clusterName" $awsClusterName
       "region" $awsRegion

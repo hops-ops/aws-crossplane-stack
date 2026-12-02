@@ -2,7 +2,7 @@
 {{- $providerReady := $state.observed.provider.ready | default false }}
 {{- $podIdentityReady := $state.observed.podIdentity.ready | default false }}
 {{- $status := dict
-  "ready" (and $providerReady $podIdentityReady)
+  "ready" (and $providerReady (or (not $state.aws.managePodIdentity) $podIdentityReady))
   "provider" (dict
     "ready" $providerReady
     "podIdentityReady" $podIdentityReady

@@ -88,3 +88,17 @@ make validate        # Validate rendered output
 make test            # Run KCL unit tests
 make render:minimal  # Render single example
 ```
+
+## Externally managed pod identity
+
+To use an existing EKS association, keep the role and association under their current owner and configure the stack when creating the claim.
+
+```yaml
+spec:
+  aws:
+    managePodIdentity: false
+```
+
+The default is true. Before changing an existing claim to false, transfer ownership of any composed identity you intend to retain. Crossplane removes resources omitted from the desired composition, and their management policies govern external deletion.
+
+Set `spec.manageProviderConfig: false` to keep existing AWS ProviderConfigs and their assume-role chains under their current owner. The stack continues to manage provider packages and runtime configuration.

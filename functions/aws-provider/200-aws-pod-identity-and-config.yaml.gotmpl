@@ -1,5 +1,5 @@
 # code: language=yaml
-{{- if $state.enabled }}
+{{- if and $state.enabled $state.aws.managePodIdentity }}
 ---
 apiVersion: aws.hops.ops.com.ai/v1alpha1
 kind: PodIdentity
@@ -47,6 +47,8 @@ spec:
     resourceRef:
       name: provider-family-aws
   replayDeletion: true
+{{- end }}
+{{- if and $state.enabled $state.provider.manageConfig }}
 ---
 apiVersion: kubernetes.m.crossplane.io/v1alpha1
 kind: Object

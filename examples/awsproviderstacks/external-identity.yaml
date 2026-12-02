@@ -1,0 +1,16 @@
+apiVersion: crossplane.hops.ops.com.ai/v1alpha1
+kind: AWSProviderStack
+metadata:
+  name: existing
+  namespace: default
+spec:
+  clusterName: example
+  aws:
+    region: us-east-2
+    managePodIdentity: false
+  manageProviderConfig: false
+  providers:
+    ec2: {}
+  kubernetesProviderConfigRef:
+    name: example
+    kind: ProviderConfig
