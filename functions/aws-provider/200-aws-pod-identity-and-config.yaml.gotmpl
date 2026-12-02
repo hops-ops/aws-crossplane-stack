@@ -1,15 +1,16 @@
 # code: language=yaml
 {{- if $state.enabled }}
+{{- $identity := $state.aws.podIdentity }}
 ---
 apiVersion: aws.hops.ops.com.ai/v1alpha1
 kind: PodIdentity
 metadata:
-  name: pod-identity
+  name: {{ $identity.name | default "pod-identity" | quote }}
   annotations:
     {{ setResourceNameAnnotation "pod-identity" }}
   labels: {{ $state.labels | toJson }}
 spec:
-  managementPolicies: {{ $state.managementPolicies | toJson }}
+  managementPolicies: {{ dig "managementPolicies" $state.managementPolicies $identity | toJson }}
   clusterName: {{ $state.aws.clusterName }}
   region: {{ $state.aws.region }}
   providerConfigRef:
@@ -21,11 +22,22 @@ spec:
   {{- if $state.aws.permissionsBoundary }}
   permissionsBoundaryArn: {{ $state.aws.permissionsBoundary }}
   {{- end }}
+  {{- with $identity.role }}
+  role:
+    externalName: {{ .externalName | quote }}
+  roleNameOverride: {{ .externalName | quote }}
+  {{- end }}
+  {{- with $identity.association }}
+  association:
+    externalName: {{ .externalName | quote }}
+  {{- end }}
   serviceAccount:
     name: {{ $state.podIdentity.saName }}
     namespace: {{ $state.podIdentity.saNamespace }}
-  managedPolicyArns:
-    - arn:aws:iam::aws:policy/AdministratorAccess
+  managedPolicyArns: {{ dig "managedPolicyArns" (list "arn:aws:iam::aws:policy/AdministratorAccess") $identity | toJson }}
+  {{- if hasKey $identity "inlinePolicy" }}
+  inlinePolicy: {{ $identity.inlinePolicy | toJson }}
+  {{- end }}
   tags: {{ $state.aws.tags | toJson }}
 ---
 apiVersion: protection.crossplane.io/v1beta1
@@ -40,13 +52,15 @@ spec:
     apiVersion: aws.hops.ops.com.ai/v1alpha1
     kind: PodIdentity
     resourceRef:
-      name: pod-identity
+      name: {{ $identity.name | default "pod-identity" | quote }}
   by:
     apiVersion: kubernetes.m.crossplane.io/v1alpha1
     kind: Object
     resourceRef:
       name: provider-family-aws
   replayDeletion: true
+{{- end }}
+{{- if and $state.enabled $state.provider.manageConfig }}
 ---
 apiVersion: kubernetes.m.crossplane.io/v1alpha1
 kind: Object

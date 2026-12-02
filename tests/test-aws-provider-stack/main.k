@@ -108,6 +108,31 @@ _items = [
             ]
         }
     }
+    metav1alpha1.CompositionTest {
+        metadata.name = "import-existing-identity"
+        spec = {
+            compositionPath = "apis/awsproviderstacks/composition.yaml"
+            xrdPath = "apis/awsproviderstacks/definition.yaml"
+            xrPath = "examples/awsproviderstacks/import-identity.yaml"
+            timeoutSeconds = 60
+            validate = False
+            assertResources = [
+                {
+                    apiVersion = "aws.hops.ops.com.ai/v1alpha1"
+                    kind = "PodIdentity"
+                    metadata.name = "existing-controller"
+                    spec = {
+                        managementPolicies = ["Observe"]
+                        roleNameOverride = "example-controller"
+                        role.externalName = "example-controller"
+                        association.externalName = "a-0123456789abcdef0"
+                        inlinePolicy = []
+                        managedPolicyArns = []
+                    }
+                }
+            ]
+        }
+    }
 ]
 
 items = _items
