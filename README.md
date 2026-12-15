@@ -80,6 +80,11 @@ need, such as `AWSProviderStack`, `KubernetesProviderStack`, and
 default name remains `hops-crossplane`. Provider runtimes inherit the
 CrossplaneStack NodePool placement rather than creating their own pools.
 
+Set `spec.providers.<suffix>.runtimeConfig.args` to pass command-line flags to a
+single AWS provider runtime. For example, set `spec.providers.ec2.runtimeConfig.args`
+to `["--skip-default-tags"]` to have the EC2 resources manage their tag maps
+explicitly.
+
 ## Development
 
 ```bash
