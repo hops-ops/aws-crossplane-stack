@@ -75,6 +75,52 @@ _items = [
     }
 
     metav1alpha1.CompositionTest {
+        metadata.name = "arguments-apply-to-one-aws-provider"
+        spec = {
+            compositionPath = _composition
+            xrdPath = _xrd
+            timeoutSeconds = 60
+            validate = False
+            xr = {
+                apiVersion = "crossplane.hops.ops.com.ai/v1alpha1"
+                kind = "AWSProviderStack"
+                metadata.name = "aws"
+                spec = {
+                    clusterName = "my-cluster"
+                    kubernetesProviderConfigRef.name = "my-cluster"
+                    aws.region = "us-east-1"
+                    providers = {
+                        ec2.runtimeConfig.args = ["--skip-default-tags", "--poll=5m"]
+                        iam = {}
+                    }
+                }
+            }
+            assertResources = [
+                {
+                    apiVersion = "kubernetes.m.crossplane.io/v1alpha1"
+                    kind = "Object"
+                    metadata.name = "drc-aws-ec2"
+                    spec.forProvider.manifest.spec.deploymentTemplate.spec.template.spec.containers = [
+                        {name = "package-runtime", args = ["--skip-default-tags", "--poll=5m"]}
+                    ]
+                }
+                {
+                    apiVersion = "kubernetes.m.crossplane.io/v1alpha1"
+                    kind = "Object"
+                    metadata.name = "provider-aws-ec2"
+                    spec.forProvider.manifest.spec.runtimeConfigRef.name = "my-cluster-aws-ec2"
+                }
+                {
+                    apiVersion = "kubernetes.m.crossplane.io/v1alpha1"
+                    kind = "Object"
+                    metadata.name = "provider-aws-iam"
+                    spec.forProvider.manifest.spec.runtimeConfigRef.name = "my-cluster-aws"
+                }
+            ]
+        }
+    }
+
+    metav1alpha1.CompositionTest {
         metadata.name = "nodepool-schedules-runtime"
         spec = {
             compositionPath = _composition
