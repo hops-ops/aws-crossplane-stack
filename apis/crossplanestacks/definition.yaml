@@ -111,7 +111,7 @@ spec:
             properties:
               ready:
                 type: boolean
-              crossplane:
+              helmRelease:
                 type: object
                 properties:
                   ready:

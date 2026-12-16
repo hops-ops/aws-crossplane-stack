@@ -80,6 +80,13 @@ need, such as `AWSProviderStack`, `KubernetesProviderStack`, and
 default name remains `hops-crossplane`. Provider runtimes inherit the
 CrossplaneStack NodePool placement rather than creating their own pools.
 
+## Crossplane Helm release status
+
+`CrossplaneStack` reports the release's readiness, namespace, name, and chart
+version under `status.helmRelease`. Update clients that read the former
+`status.crossplane` fields to use the new path. Crossplane 2.5 reserves
+`status.crossplane` for controller state.
+
 ## Development
 
 ```bash
