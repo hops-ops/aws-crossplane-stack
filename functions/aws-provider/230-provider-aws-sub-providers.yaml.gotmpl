@@ -35,6 +35,9 @@ spec:
                 serviceAccountName: {{ $state.podIdentity.saName }}
                 containers:
                 - name: package-runtime
+                  {{- with $rc.args }}
+                  args: {{ . | toJson }}
+                  {{- end }}
                   resources:
                     {{- if or $limCpu $limMemory }}
                     limits:

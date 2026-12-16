@@ -195,6 +195,16 @@ spec:
                 additionalProperties:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
+                  properties:
+                    runtimeConfig:
+                      type: object
+                      x-kubernetes-preserve-unknown-fields: true
+                      properties:
+                        args:
+                          description: Command-line arguments for this AWS provider's package-runtime container.
+                          type: array
+                          items:
+                            type: string
                 x-kubernetes-preserve-unknown-fields: true
           status:
             type: object
