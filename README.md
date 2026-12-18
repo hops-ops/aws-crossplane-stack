@@ -20,9 +20,12 @@ separate XRs in this same configuration package:
 - `GitHubProviderStack`
 - `HelmProviderStack`
 - `KubernetesProviderStack`
-- `ListmonkProviderStack`
-- `OpenPanelProviderStack`
 - `ZitadelProviderStack`
+
+Application-specific Listmonk and OpenPanel providers are optional. Install
+`ghcr.io/hops-ops/provider-listmonk` or `ghcr.io/hops-ops/provider-openpanel`
+separately in the target control plane when needed, with their own runtime and
+provider configuration.
 
 ## Usage
 

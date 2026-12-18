@@ -32,14 +32,6 @@ spec:
     kind: Provider
     package: xpkg.crossplane.io/crossplane-contrib/provider-upjet-zitadel
     version: '^v0'
-  - apiVersion: pkg.crossplane.io/v1
-    kind: Provider
-    package: ghcr.io/hops-ops/provider-openpanel
-    version: '^v1'
-  - apiVersion: pkg.crossplane.io/v1
-    kind: Provider
-    package: ghcr.io/hops-ops/provider-listmonk
-    version: '^v0'
   description: Installs Crossplane core plus the provider and function stack APIs
     used to bootstrap a target Crossplane control plane.
   license: Apache-2.0

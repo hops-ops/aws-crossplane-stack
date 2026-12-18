@@ -40,10 +40,6 @@ EXAMPLES := \
     examples/helmproviderstacks/full.yaml:: \
     examples/kubernetesproviderstacks/minimal.yaml:: \
     examples/kubernetesproviderstacks/full.yaml:: \
-    examples/listmonkproviderstacks/minimal.yaml:: \
-    examples/listmonkproviderstacks/full.yaml:: \
-    examples/openpanelproviderstacks/minimal.yaml:: \
-    examples/openpanelproviderstacks/full.yaml:: \
     examples/zitadelproviderstacks/minimal.yaml:: \
     examples/zitadelproviderstacks/full.yaml::
 
