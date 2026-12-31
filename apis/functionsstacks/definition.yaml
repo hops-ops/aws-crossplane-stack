@@ -90,7 +90,7 @@ spec:
                       description: Function package path without the version tag (e.g. xpkg.crossplane.io/crossplane-contrib/function-auto-ready).
                       type: string
                     version:
-                      description: Function package version tag (e.g. v0.6.0).
+                      description: Function package version tag. Optional for crossplane-contrib function-auto-ready, function-go-templating, and function-patch-and-transform, which use the stack versions by default. Other packages require a version.
                       type: string
                     skipDependencyResolution:
                       description: Defaults to true.

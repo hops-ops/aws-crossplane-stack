@@ -74,6 +74,11 @@ pin. Workloads that require x86 images should set
 Function packages such as `function-auto-ready` are installed by
 `FunctionsStack`, not by `CrossplaneStack`.
 
+For the Crossplane community auto-ready, go-templating, and patch-and-transform
+packages, omit `spec.functions.<name>.version` to use the stack release’s default.
+Each function can still have its own runtime configuration. Specify a version for
+a temporary hold or any other function package.
+
 ### Next layer
 
 After Crossplane core is healthy, install the provider-specific packages you
