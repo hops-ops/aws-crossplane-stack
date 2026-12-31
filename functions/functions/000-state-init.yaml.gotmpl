@@ -45,6 +45,15 @@
 {{- $functionsInput := $spec.functions | default dict }}
 # renovate: datasource=docker depName=crossplane-contrib/function-auto-ready registryUrl=https://xpkg.crossplane.io
 {{- $autoReadyVersion := "v0.7.6" }}
+# renovate: datasource=docker depName=crossplane-contrib/function-go-templating registryUrl=https://xpkg.crossplane.io
+{{- $goTemplatingVersion := "v0.13.4" }}
+# renovate: datasource=docker depName=crossplane-contrib/function-patch-and-transform registryUrl=https://xpkg.crossplane.io
+{{- $patchAndTransformVersion := "v0.11.4" }}
+{{- $defaultVersions := dict
+  "crossplane-contrib-function-auto-ready" $autoReadyVersion
+  "crossplane-contrib-function-go-templating" $goTemplatingVersion
+  "crossplane-contrib-function-patch-and-transform" $patchAndTransformVersion
+}}
 {{- if not $functionsInput }}
   {{- $functionsInput = dict "autoReady" (dict
     "package" "xpkg.crossplane.io/crossplane-contrib/function-auto-ready"
@@ -61,7 +70,6 @@
   {{- end }}
   {{- if $enabled }}
     {{- $pkg := $fn.package | default "" }}
-    {{- $version := $fn.version | default "" }}
     {{- $skip := true }}
     {{- if hasKey $fn "skipDependencyResolution" }}
       {{- $skip = $fn.skipDependencyResolution }}
@@ -72,6 +80,10 @@
     {{- $derivedName := last $parts }}
     {{- if ge (len $parts) 2 }}
       {{- $derivedName = printf "%s-%s" (index $parts (sub (len $parts) 2)) (last $parts) }}
+    {{- end }}
+    {{- $version := $fn.version | default (get $defaultVersions $derivedName) }}
+    {{- if not $version }}
+      {{- fail (printf "spec.functions.%s.version is required for package %s" $key $pkg) }}
     {{- end }}
     {{- $rc := $fn.runtimeConfig | default dict }}
     {{- $resolved = set $resolved $key (dict
